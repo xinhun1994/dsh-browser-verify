@@ -1,0 +1,25 @@
+# dsh-browser-verify bundle patch: mounts the Host half that registers the
+# browser_* tools (Chrome session + one-key verification).
+#
+# Config keys (all optional):
+#   chromePath          显式指定浏览器可执行文件；留空自动探测 Chrome/Edge
+#   headless            默认是否无头（默认 false = 可见窗口）
+#   viewportWidth/Height 默认视口尺寸（1440x900）
+#   timeoutMs           页面操作默认超时（20000）
+#   launchTimeoutMs     浏览器启动超时（30000）
+#   userDataDir         持久化用户目录（需要保留登录态时配置）
+#   artifactsDir        截图/报告产物目录（默认 %TEMP%\dsh-browser-verify）
+#   idleTimeoutMs       空闲多久自动关浏览器（默认 600000 = 10 分钟）
+#   keepBrowserOpen     预留开关，默认 true
+#   args                追加的 Chrome 启动参数数组
+#   failOnConsoleError  默认 false：console.error 只告警
+#   failOnHttpError     默认 false：HTTP 4xx/5xx 只告警
+# @AI-Begin B4t9s 20261020 DSH
+- insert:
+    - id: browser-verify
+      name: 'dsh-browser-verify'
+      config:
+        headless: false
+        viewportWidth: 1440
+        viewportHeight: 900
+# @AI-End B4t9s 20261020 DSH

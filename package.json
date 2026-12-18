@@ -1,0 +1,30 @@
+{
+  "name": "dsh-browser-verify",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "浏览器验证工具：本机 Chrome 驱动 + 一键验证（打开页面、交互、断言、截图、console/网络诊断、Markdown 报告）。",
+  "license": "MIT",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/*.js",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dependencies": {
+    "playwright-core": "1.64.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

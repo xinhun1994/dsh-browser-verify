@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- @AI-Begin H2k9d 20261020 DSH -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DSH 验证示例</title>
+  <link rel="icon" href="data:," />
+  <style>
+    body { font-family: "Microsoft YaHei", system-ui, sans-serif; margin: 40px; color: #1f2937; }
+    h1 { font-size: 22px; }
+    .row { display: flex; gap: 8px; margin: 16px 0; }
+    input { padding: 6px 8px; width: 240px; }
+    button { padding: 6px 12px; cursor: pointer; }
+    li { margin: 4px 0; }
+    #status { color: #2563eb; }
+  </style>
+<!-- @AI-End H2k9d 20261020 DSH -->
+</head>
+<!-- @AI-Begin H3m1v 20261020 DSH -->
+<body>
+  <h1>待办清单（验证示例）</h1>
+  <div class="row">
+    <input id="new-todo" placeholder="输入待办" aria-label="待办内容" />
+    <button id="add" data-testid="add-todo">添加</button>
+    <button id="boom">触发页面错误</button>
+  </div>
+  <ul id="list"></ul>
+  <p id="status">就绪</p>
+  <!-- @AI-End H3m1v 20261020 DSH -->
+  <!-- @AI-Begin H4p6q 20261020 DSH -->
+  <script>
+    const list = document.getElementById('list');
+    const input = document.getElementById('new-todo');
+    const status = document.getElementById('status');
+    document.getElementById('add').addEventListener('click', () => {
+      const text = input.value.trim();
+      if (text === '') { status.textContent = '请输入内容'; return; }
+      const item = document.createElement('li');
+      item.textContent = text;
+      list.appendChild(item);
+      input.value = '';
+      status.textContent = '已添加：' + list.children.length + ' 条';
+      console.log('todo added', text);
+    });
+    document.getElementById('boom').addEventListener('click', () => {
+      console.error('boom clicked');
+      throw new Error('示例页面错误');
+    });
+  </script>
+  <!-- @AI-End H4p6q 20261020 DSH -->
+</body>
+</html>

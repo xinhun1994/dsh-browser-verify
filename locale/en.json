@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Browser Verify",
+    "description": "Drives local Chrome to open pages, click and type, check expectations, take screenshots, collect console and network errors, and write a verification report in one call."
+  }
+}
